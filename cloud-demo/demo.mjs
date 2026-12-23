@@ -65,14 +65,14 @@ export function findings() {
 }
 export async function groqAnalysis() {
   const key = process.env.GROQ_API_KEY;
-  const model = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
+  const model = process.env.GROQ_MODEL || 'qwen/qwen3.8-27b';
   if (!key) return { status: 'not_configured', message: 'Groq API key not configured on the backend.' };
   try {
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'},
       signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({ model, temperature: 0.2, max_completion_tokens: 450, messages: [
+      body: JSON.stringify({ model, temperature: 0.2, max_completion_tokens: 600, ...(model === 'qwen/qwen3.8-27b' ? { reasoning_effort: 'none' } : {}), messages: [
         {role:'system', content:'You are a React performance reviewer. Explain the concrete issues and safe improvements in concise plain text. Distinguish artificial workload from genuine complexity. Do not claim benchmark results or execute code.'},
         {role:'user', content:'Review this fixed sample from PerfEngine-Agent.\n' + source + '\nDashboard render:\n' + dashboard + '\nVisible statistics fields:\n' + statistics}
       ]})

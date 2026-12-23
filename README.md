@@ -73,7 +73,7 @@ The cloud demo in `cloud-demo/` is a separate, restricted version of PerfEngine-
 
 The public demo accepts no source code, commands or paths. It does not execute generated LLM code or claim browser FCP/LCP. Groq requests are cached for one hour per server process; benchmark results are cached for one minute. Use provider quota limits for public deployments.
 
-- Render: repository root, Node runtime, build `node --test cloud-demo/demo.test.mjs`, start `node cloud-demo/server.mjs`, health path `/healthz`. Set `GROQ_API_KEY` only in Render's secret environment variables. Optional `GROQ_MODEL` defaults to `llama-3.1-8b-instant`.
+- Render: repository root, Node runtime, build `node --test cloud-demo/demo.test.mjs`, start `node cloud-demo/server.mjs`, health path `/healthz`. Set `GROQ_API_KEY` only in Render's secret environment variables. Optional `GROQ_MODEL` defaults to `qwen/qwen3.8-27b`.
 - Vercel: app root `cloud-demo/web`, framework Other (static). Configure a rewrite of `/api/:path*` to the actual Render URL followed by `/api/:path*`.
 - Local demo: run `node cloud-demo/server.mjs` and serve `cloud-demo/web` with any static HTTP server (e.g. `python3 -m http.server 8080 --directory cloud-demo/web`).
 
