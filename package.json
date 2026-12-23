@@ -1,0 +1,23 @@
+{
+  "name": "perfengine-agent",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "profiler",
+    "analyzer",
+    "target-app"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:backend": "npm run start -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "allowScripts": {
+    "puppeteer@22.15.0": true
+  }
+}

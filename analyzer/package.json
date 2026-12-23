@@ -1,0 +1,16 @@
+{
+  "name": "analyzer",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.24.0",
+    "@babel/traverse": "^7.24.0",
+    "@babel/generator": "^7.24.0"
+  },
+  "devDependencies": {
+    "vitest": "^1.4.0"
+  }
+}

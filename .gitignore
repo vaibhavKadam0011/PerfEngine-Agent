@@ -1,0 +1,23 @@
+node_modules/
+.env
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+
+sandbox/workspace/*
+!sandbox/workspace/.gitkeep
+sandbox/backups/*
+!sandbox/backups/.gitkeep
+sandbox/patches/*
+!sandbox/patches/.gitkeep
+
+# Local credentials and generated audit data
+.env.*
+!.env.example
+sandbox/audits/
+**/sandbox/backups/*
+!**/sandbox/backups/.gitkeep
+**/sandbox/patches/*
+!**/sandbox/patches/.gitkeep

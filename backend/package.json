@@ -1,0 +1,22 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2",
+    "vitest": "^1.4.0"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "^1.4.15",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "puppeteer": "^22.15.0",
+    "ws": "^8.21.3"
+  }
+}
