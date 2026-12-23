@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo No dependencies",
+  "buildCommand": "echo Static demo",
+  "outputDirectory": "."
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PerfEngine Agent — Performance Lab</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">P</span><div><strong>PerfEngine<span class="accent">.</span></strong><small>Performance engineering agent</small></div></div><a href="https://github.com/vaibhavKadam0011/PerfEngine-Agent" target="_blank" rel="noopener noreferrer">View source ↗</a></header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">REACT PERFORMANCE LAB</p>
+    <h1>Measure. Optimize.<br><span class="accent">Verify.</span></h1>
+    <p>Explore a real performance optimization on the bundled React dashboard. Run a controlled benchmark and see the evidence behind the keep or revert decision.</p>
+    <div class="actions"><button id="run">Run performance analysis <span>→</span></button><span id="connection" role="status">Checking backend…</span></div>
+  </section>
+  <section class="steps" aria-label="Workflow">
+    <div><small>01</small><strong>Analyze</strong><span>Inspect bundled source</span></div>
+    <div><small>02</small><strong>Review</strong><span>Groq model feedback</span></div>
+    <div><small>03</small><strong>Validate</strong><span>Compare outputs</span></div>
+    <div><small>04</small><strong>Benchmark</strong><span>Measure 7 samples</span></div>
+    <div><small>05</small><strong>Decide</strong><span>Keep or revert</span></div>
+  </section>
+  <div id="status" role="status" aria-live="polite" class="status">Ready to analyze the fixed sample.</div>
+  <section class="results" id="results" hidden>
+    <div class="sectionhead"><h2>Measured performance</h2><span id="decision" class="decision"></span></div>
+    <div class="cards">
+      <div><span>Baseline</span><strong id="baseline">—</strong><small>ms per call</small></div>
+      <div><span>Candidate</span><strong id="candidate-time">—</strong><small>ms per call</small></div>
+      <div><span>Improvement</span><strong id="improvement">—</strong><small>median timing</small></div>
+    </div>
+    <div class="panel">
+      <div class="barrow"><span>Baseline</span><div class="track"><div id="before-bar" class="bar baseline"></div></div><span id="before-label"></span></div>
+      <div class="barrow"><span>Candidate</span><div class="track"><div id="after-bar" class="bar candidate"></div></div><span id="after-label"></span></div>
+      <p id="metric-note" class="muted"></p>
+    </div>
+    <div class="grid">
+      <article class="panel"><h2>Source findings</h2><ul id="findings"></ul><h3>Validation</h3><p id="validation"></p></article>
+      <article class="panel"><h2>Groq review</h2><p id="model" class="muted"></p><div id="ai" class="ai"></div></article>
+    </div>
+    <h2>Optimization candidate</h2>
+    <div class="grid codegrid"><article class="panel"><h3>Original sample</h3><pre id="original"></pre></article><article class="panel"><h3>Reviewed candidate</h3><pre id="candidate-code"></pre></article></div>
+    <p id="time" class="muted"></p>
+  </section>
+  <aside><strong>About this hosted demo</strong><p>It uses the project's real sample and measures its statistics function in Node.js. Groq provides suggestions, but never executes code. The original local agent includes Puppeteer browser profiling, LangGraph orchestration, file patching and rollback. Those unrestricted capabilities are not exposed on this public demo.</p></aside>
+</main>
+<footer>PerfEngine Agent · Vaibhav Kadam</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -66,3 +66,15 @@ cd target-app && npm run dev
 Visit `http://localhost:5173` and enter the absolute path to your local `target-app` folder to start an autonomous audit. Use a disposable workspace for testing: the agent may modify target source code.
 
 See [project architecture](docs/architecture/project-architecture.md) for more details.
+
+## Hosted recruiter demo
+
+The cloud demo in `cloud-demo/` is a separate, restricted version of PerfEngine-Agent. It analyzes the bundled target dashboard, uses Groq for a source review when `GROQ_API_KEY` is configured, compares a reviewed optimization candidate against the original statistics function, checks four fixtures, measures actual median Node.js execution times and returns a KEEP/REVERT decision. The original local agent is unchanged.
+
+The public demo accepts no source code, commands or paths. It does not execute generated LLM code or claim browser FCP/LCP. Groq requests are cached for one hour per server process; benchmark results are cached for one minute. Use provider quota limits for public deployments.
+
+- Render: repository root, Node runtime, build `node --test cloud-demo/demo.test.mjs`, start `node cloud-demo/server.mjs`, health path `/healthz`. Set `GROQ_API_KEY` only in Render's secret environment variables. Optional `GROQ_MODEL` defaults to `llama-3.1-8b-instant`.
+- Vercel: app root `cloud-demo/web`, framework Other (static). Configure a rewrite of `/api/:path*` to the actual Render URL followed by `/api/:path*`.
+- Local demo: run `node cloud-demo/server.mjs` and serve `cloud-demo/web` with any static HTTP server (e.g. `python3 -m http.server 8080 --directory cloud-demo/web`).
+
+This intentionally constrained demo does not publish the filesystem-writing, browser automation or arbitrary project execution endpoints of the original local application.
