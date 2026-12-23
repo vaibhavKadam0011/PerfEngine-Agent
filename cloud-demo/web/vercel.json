@@ -2,5 +2,11 @@
   "framework": null,
   "installCommand": "echo No dependencies",
   "buildCommand": "echo Static demo",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://perfengine-agent-demo.onrender.com/api/:path*"
+    }
+  ]
 }
